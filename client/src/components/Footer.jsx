@@ -17,24 +17,25 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../data/businessConfig';
+import SocialLinks from './SocialLinks';
 import { CATEGORIES } from '../data/products';
 
 // ─── Sport discipline icons (emoji + name) ──────────────────────────────────
 const DISCIPLINE_META = {
-  cricket:          { emoji: '🏏', color: 'text-amber-400',   border: 'border-amber-500/30',  bg: 'hover:bg-amber-500/10' },
-  'cricket-kits':   { emoji: '👕', color: 'text-amber-300',   border: 'border-amber-400/30',  bg: 'hover:bg-amber-400/10' },
+  cricket:          { emoji: '🏏', color: 'text-red-500',    border: 'border-red-600/30',   bg: 'hover:bg-red-600/10' },
+  'cricket-kits':   { emoji: '👕', color: 'text-rose-400',    border: 'border-rose-500/30',   bg: 'hover:bg-rose-500/10' },
   football:         { emoji: '⚽', color: 'text-green-400',   border: 'border-green-500/30',  bg: 'hover:bg-green-500/10' },
   badminton:        { emoji: '🏸', color: 'text-cyan-400',    border: 'border-cyan-500/30',   bg: 'hover:bg-cyan-500/10'  },
   shoes:            { emoji: '👟', color: 'text-purple-400',  border: 'border-purple-500/30', bg: 'hover:bg-purple-500/10'},
-  nets:             { emoji: '🥅', color: 'text-lime-400',    border: 'border-lime-500/30',   bg: 'hover:bg-lime-500/10'  },
-  accessories:      { emoji: '🎒', color: 'text-orange-400',  border: 'border-orange-500/30', bg: 'hover:bg-orange-500/10'},
+  nets:             { emoji: '🥅', color: 'text-red-500',    border: 'border-red-600/30',   bg: 'hover:bg-red-600/10'  },
+  accessories:      { emoji: '🎒', color: 'text-red-500',  border: 'border-red-600/30', bg: 'hover:bg-red-600/10'},
 };
 
 // ─── Quick links config ──────────────────────────────────────────────────────
 const QUICK_LINKS = [
   { label: 'Home Page',                 page: 'home',       cat: null,  accent: false },
   { label: 'Equipment Catalog',         page: 'catalog',    cat: 'all', accent: false },
-  { label: '3D Custom Jersey Hub',      page: 'customizer', cat: null,  accent: true  },
+  { label: 'Custom Jersey Designer',    page: 'customizer', cat: null,  accent: true  },
   { label: 'About Owners & Brand',      page: 'about',      cat: null,  accent: false },
   { label: 'Payment Accounts',          page: 'payments',   cat: null,  accent: false },
   { label: 'Showroom & Contact',        page: 'contact',    cat: null,  accent: false },
@@ -76,9 +77,9 @@ const PAYMENT_CARDS = [
     name: 'Mashreq / IBAN',
     icon: Landmark,
     badge: 'MQ',
-    badgeClass: 'bg-orange-600 text-white',
-    borderClass: 'border-orange-700/40',
-    hoverClass: 'hover:border-orange-500/60 hover:bg-orange-900/20',
+    badgeClass: 'bg-red-700 text-white',
+    borderClass: 'border-red-800/40',
+    hoverClass: 'hover:border-red-600/60 hover:bg-red-900/20',
     detail: 'PK06MSHQ…4079',
     sub: 'IBAN Transfer',
   },
@@ -86,9 +87,9 @@ const PAYMENT_CARDS = [
     name: 'Cash on Delivery',
     icon: PackageCheck,
     badge: 'COD',
-    badgeClass: 'bg-lime-600 text-white',
-    borderClass: 'border-lime-700/40',
-    hoverClass: 'hover:border-lime-500/60 hover:bg-lime-900/20',
+    badgeClass: 'bg-red-700 text-white',
+    borderClass: 'border-red-700/40',
+    hoverClass: 'hover:border-red-600/60 hover:bg-red-900/20',
     detail: 'All major cities',
     sub: 'Nationwide',
   },
@@ -98,15 +99,15 @@ const PAYMENT_CARDS = [
 const VALUE_ITEMS = [
   {
     icon: Truck,
-    iconClass: 'text-sports-orange',
-    bgClass: 'bg-orange-500/10 border-orange-500/20',
+    iconClass: 'text-sports-accent',
+    bgClass: 'bg-red-600/10 border-red-600/20',
     title: 'Nationwide Delivery',
     sub: 'Direct courier to all cities',
   },
   {
     icon: Sparkles,
-    iconClass: 'text-lime-400',
-    bgClass: 'bg-lime-500/10 border-lime-500/20',
+    iconClass: 'text-red-500',
+    bgClass: 'bg-red-600/10 border-red-600/20',
     title: 'Sublimation Studio',
     sub: 'Custom names, numbers & crests',
   },
@@ -119,8 +120,8 @@ const VALUE_ITEMS = [
   },
   {
     icon: Shield,
-    iconClass: 'text-amber-400',
-    bgClass: 'bg-amber-500/10 border-amber-500/20',
+    iconClass: 'text-red-500',
+    bgClass: 'bg-red-600/10 border-red-600/20',
     title: 'Authentic Guarantee',
     sub: 'Grade 1 willow & pro balls',
   },
@@ -136,7 +137,7 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
   };
 
   return (
-    <footer className="bg-[#04070E] text-gray-400 text-xs sm:text-sm border-t border-gray-800/60 transition-colors duration-200">
+    <footer className="bg-[#0A0A0A] text-gray-400 text-xs sm:text-sm border-t border-gray-800/60 transition-colors duration-200">
 
       {/* ── Value Banner ─────────────────────────────────────────────────── */}
       <div className="border-b border-gray-800/50 py-7 px-4 sm:px-6 lg:px-8">
@@ -174,8 +175,8 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
                 />
               </div>
               <span className="font-heading font-black text-2xl tracking-wide text-white leading-none">
-                <span className="text-sports-orange">AR</span>{' '}
-                <span className="text-lime-400">SPORTS</span>{' '}
+                <span className="text-sports-accent">AR</span>{' '}
+                <span className="text-red-500">SPORTS</span>{' '}
                 <span className="text-gray-300">ISLAMABAD</span>
               </span>
             </div>
@@ -188,8 +189,8 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
             {/* Contact info */}
             <div className="space-y-2">
               {[
-                { Icon: MapPin,        color: 'text-sports-orange', text: BUSINESS_CONFIG.address },
-                { Icon: MessageSquare, color: 'text-lime-400',       text: `WhatsApp: ${BUSINESS_CONFIG.whatsappDisplay}` },
+                { Icon: MapPin,        color: 'text-sports-accent', text: BUSINESS_CONFIG.address },
+                { Icon: MessageSquare, color: 'text-red-500',       text: `WhatsApp: ${BUSINESS_CONFIG.whatsappDisplay}` },
                 { Icon: Mail,          color: 'text-cyan-400',       text: BUSINESS_CONFIG.email },
               ].map(({ Icon, color, text }) => (
                 <div key={text} className="flex items-start gap-2.5 text-[12px] text-gray-400">
@@ -204,18 +205,26 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
               href={`https://wa.me/${BUSINESS_CONFIG.whatsappNumber}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 bg-lime-600/20 hover:bg-lime-600/30 border border-lime-600/40 hover:border-lime-500 text-lime-300 hover:text-lime-200 font-bold rounded-xl px-4 py-2.5 text-[12px] transition-all duration-200 group"
+              className="inline-flex items-center gap-2 bg-red-700/20 hover:bg-red-700/30 border border-red-700/40 hover:border-red-600 text-red-300 hover:text-red-200 font-bold rounded-xl px-4 py-2.5 text-[12px] transition-all duration-200 group"
             >
               <MessageSquare className="w-4 h-4" />
               Order on WhatsApp
               <ExternalLink className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100" />
             </a>
+
+            {/* Official social profiles */}
+            <div className="pt-1">
+              <div className="text-[11px] font-black uppercase tracking-widest text-gray-500 mb-2">
+                Follow AR Sports
+              </div>
+              <SocialLinks compact />
+            </div>
           </div>
 
           {/* Quick Links (span 3) */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="font-heading font-black text-xl uppercase tracking-widest text-lime-400 flex items-center gap-2">
-              <span className="w-1 h-5 bg-lime-400 rounded-full inline-block" />
+            <h4 className="font-heading font-black text-xl uppercase tracking-widest text-red-500 flex items-center gap-2">
+              <span className="w-1 h-5 bg-red-500 rounded-full inline-block" />
               Quick Links
             </h4>
             <ul className="space-y-2">
@@ -225,16 +234,16 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
                     onClick={() => navigate(page, cat)}
                     className={`
                       w-full flex items-center justify-between gap-2
-                      rounded-xl border border-gray-800/60 bg-[#0C1220]
-                      hover:bg-[#131e32] hover:border-lime-700/50
+                      rounded-xl border border-gray-800/60 bg-[#171717]
+                      hover:bg-[#131e32] hover:border-red-700/50
                       px-3 py-2.5 text-left text-[12px] font-medium
                       transition-all duration-200 group
-                      ${accent ? 'text-lime-400 font-bold' : 'text-gray-400 hover:text-white'}
+                      ${accent ? 'text-red-500 font-bold' : 'text-gray-400 hover:text-white'}
                     `}
                   >
                     <span>{label}</span>
                     <ChevronRight
-                      className={`w-3.5 h-3.5 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity ${accent ? 'text-lime-400' : 'text-gray-500'}`}
+                      className={`w-3.5 h-3.5 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity ${accent ? 'text-red-500' : 'text-gray-500'}`}
                     />
                   </button>
                 </li>
@@ -244,8 +253,8 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
 
           {/* Disciplines (span 2) */}
           <div className="lg:col-span-2 space-y-4">
-            <h4 className="font-heading font-black text-xl uppercase tracking-widest text-sports-orange flex items-center gap-2">
-              <span className="w-1 h-5 bg-sports-orange rounded-full inline-block" />
+            <h4 className="font-heading font-black text-xl uppercase tracking-widest text-sports-accent flex items-center gap-2">
+              <span className="w-1 h-5 bg-sports-accent rounded-full inline-block" />
               Sports
             </h4>
             <ul className="space-y-2">
@@ -257,7 +266,7 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
                       onClick={() => navigate('catalog', cat.id)}
                       className={`
                         w-full flex items-center gap-2.5 rounded-xl border
-                        ${meta.border} bg-[#0C1220] ${meta.bg}
+                        ${meta.border} bg-[#171717] ${meta.bg}
                         px-3 py-2 text-[12px] font-medium text-gray-400 hover:text-white
                         transition-all duration-200
                       `}
@@ -281,7 +290,7 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
               {PAYMENT_CARDS.map(({ name, icon: Icon, badge, badgeClass, borderClass, hoverClass, detail, sub }) => (
                 <div
                   key={name}
-                  className={`flex items-center gap-3 rounded-xl border ${borderClass} ${hoverClass} bg-[#0C1220] px-3 py-2.5 transition-all duration-200 cursor-default`}
+                  className={`flex items-center gap-3 rounded-xl border ${borderClass} ${hoverClass} bg-[#171717] px-3 py-2.5 transition-all duration-200 cursor-default`}
                 >
                   <span className={`inline-flex items-center justify-center w-8 h-8 rounded-lg text-[10px] font-black flex-shrink-0 ${badgeClass}`}>
                     {badge}
@@ -299,7 +308,7 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
       </div>
 
       {/* ── Bottom Bar ───────────────────────────────────────────────────── */}
-      <div className="border-t-2 border-lime-600/30 bg-[#020508]">
+      <div className="border-t-2 border-red-700/30 bg-[#000000]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-gray-600">
           <div className="text-center sm:text-left">
             &copy; {currentYear}{' '}
@@ -326,7 +335,7 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
               href={`https://wa.me/${BUSINESS_CONFIG.whatsappNumber}`}
               target="_blank"
               rel="noreferrer"
-              className="text-lime-400 hover:text-lime-300 font-black transition-colors flex items-center gap-1"
+              className="text-red-500 hover:text-red-300 font-black transition-colors flex items-center gap-1"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               Order on WhatsApp

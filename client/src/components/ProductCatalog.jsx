@@ -8,7 +8,6 @@ import {
   Check,
   ChevronDown,
   Layers,
-  Box,
   Home,
   ChevronRight as CrumbArrow,
   SlidersHorizontal,
@@ -67,7 +66,6 @@ export default function ProductCatalog({
 }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('featured');
-  const [only3D, setOnly3D] = useState(false);
   const [onlyCustomizable, setOnlyCustomizable] = useState(false);
   const { addToCart } = useCart();
   const [addedNotice, setAddedNotice] = useState(null);
@@ -107,17 +105,15 @@ export default function ProductCatalog({
         if (!hits) return false;
       }
 
-      if (only3D && !p.has3D) return false;
       if (onlyCustomizable && !p.customizable) return false;
 
       return true;
     }).sort((a, b) => {
       if (sortBy === 'price-low') return a.price - b.price;
       if (sortBy === 'price-high') return b.price - a.price;
-      if (sortBy === 'rating') return b.rating - a.rating;
       return (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0);
     });
-  }, [selectedGame, selectedSubcategory, selectedCategory, searchQuery, only3D, onlyCustomizable, sortBy]);
+  }, [selectedGame, selectedSubcategory, selectedCategory, searchQuery, onlyCustomizable, sortBy]);
 
   // ── Quick-add ─────────────────────────────────────────────────────────────
   const handleQuickAdd = (e, product) => {
@@ -152,7 +148,6 @@ export default function ProductCatalog({
     setSelectedCategory('all');
     onSelectGame && onSelectGame(null, null);
     setSearchQuery('');
-    setOnly3D(false);
     setOnlyCustomizable(false);
   };
 
@@ -170,7 +165,7 @@ export default function ProductCatalog({
       {/* ── Title & Search ───────────────────────────────────────────────── */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <span className="text-xs font-black uppercase text-sports-orange tracking-wider">
+          <span className="text-xs font-black uppercase text-sports-accent tracking-wider">
             {selectedGame && selectedGame !== 'all'
               ? `${GAME_MENU[selectedGame]?.label} — AR Sports Catalog`
               : 'AR Sports Catalog & Equipment'}
@@ -191,13 +186,13 @@ export default function ProductCatalog({
             placeholder="Search bats, balls, jerseys, nets..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-white border border-gray-700 dark:border-gray-700 light:border-slate-300 text-white dark:text-white light:text-slate-900 placeholder-gray-500 text-xs sm:text-sm focus:outline-none focus:border-sports-orange shadow-inner transition-all"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-white border border-gray-700 dark:border-gray-700 light:border-slate-300 text-white dark:text-white light:text-slate-900 placeholder-gray-500 text-xs sm:text-sm focus:outline-none focus:border-sports-accent shadow-inner transition-all"
           />
         </div>
       </div>
 
       {/* ── Filter Toolbar ────────────────────────────────────────────────── */}
-      <div className="bg-[#101623] dark:bg-[#101623] light:bg-white rounded-2xl p-4 border border-gray-800 dark:border-gray-800 light:border-slate-200 mb-8 space-y-4 shadow-xl">
+      <div className="bg-[#1A1A1A] dark:bg-[#1A1A1A] light:bg-white rounded-2xl p-4 border border-gray-800 dark:border-gray-800 light:border-slate-200 mb-8 space-y-4 shadow-xl">
 
         {/* Game pills (shown when not already in a game context) */}
         {(!selectedGame || selectedGame === 'all') && (
@@ -209,7 +204,7 @@ export default function ProductCatalog({
               onClick={() => onSelectGame && onSelectGame('all', null)}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap flex-shrink-0 ${
                 !selectedGame || selectedGame === 'all'
-                  ? 'bg-lime-500 text-black shadow-md'
+                  ? 'bg-red-600 text-white shadow-md'
                   : 'bg-gray-800/80 dark:bg-gray-800/80 light:bg-slate-100 text-gray-300 hover:text-white'
               }`}
             >
@@ -221,7 +216,7 @@ export default function ProductCatalog({
                 onClick={() => onSelectGame && onSelectGame(g.id, null)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap flex-shrink-0 ${
                   selectedGame === g.id
-                    ? 'bg-sports-orange text-white shadow-md'
+                    ? 'bg-sports-accent text-white shadow-md'
                     : 'bg-gray-800/80 dark:bg-gray-800/80 light:bg-slate-100 text-gray-300 hover:text-white'
                 }`}
               >
@@ -241,7 +236,7 @@ export default function ProductCatalog({
               onClick={() => onSelectGame(selectedGame, null)}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap flex-shrink-0 ${
                 !selectedSubcategory
-                  ? 'bg-sports-orange text-white shadow-md'
+                  ? 'bg-sports-accent text-white shadow-md'
                   : 'bg-gray-800/80 text-gray-300 hover:text-white'
               }`}
             >
@@ -253,7 +248,7 @@ export default function ProductCatalog({
                 onClick={() => onSelectGame(selectedGame, sub.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap flex-shrink-0 ${
                   selectedSubcategory === sub.id
-                    ? 'bg-sports-orange text-white shadow-md'
+                    ? 'bg-sports-accent text-white shadow-md'
                     : 'bg-gray-800/80 text-gray-300 hover:text-white'
                 }`}
               >
@@ -277,7 +272,7 @@ export default function ProductCatalog({
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap flex-shrink-0 ${
                     isSelected
-                      ? 'bg-sports-orange text-white shadow-md'
+                      ? 'bg-sports-accent text-white shadow-md'
                       : 'bg-gray-800/80 dark:bg-gray-800/80 light:bg-slate-100 text-gray-300 dark:text-gray-300 light:text-slate-700 hover:text-white dark:hover:text-white light:hover:text-slate-900'
                   }`}
                 >
@@ -294,23 +289,11 @@ export default function ProductCatalog({
             <label className="flex items-center gap-2 cursor-pointer select-none">
               <input
                 type="checkbox"
-                checked={only3D}
-                onChange={(e) => setOnly3D(e.target.checked)}
-                className="rounded border-gray-700 bg-gray-900 text-sports-orange focus:ring-sports-orange"
-              />
-              <span className="font-bold flex items-center gap-1">
-                <Box className="w-3.5 h-3.5 text-lime-400" />
-                Interactive 3D Only
-              </span>
-            </label>
-            <label className="flex items-center gap-2 cursor-pointer select-none">
-              <input
-                type="checkbox"
                 checked={onlyCustomizable}
                 onChange={(e) => setOnlyCustomizable(e.target.checked)}
-                className="rounded border-gray-700 bg-gray-900 text-lime-500 focus:ring-lime-500"
+                className="rounded border-gray-700 bg-gray-900 text-red-600 focus:ring-red-600"
               />
-              <span className="font-bold text-lime-400">Custom Sublimation Only</span>
+              <span className="font-bold text-red-500">Custom Sublimation Only</span>
             </label>
           </div>
 
@@ -319,12 +302,11 @@ export default function ProductCatalog({
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="bg-gray-900 dark:bg-gray-900 light:bg-slate-100 text-white dark:text-white light:text-slate-900 rounded-lg px-3 py-1.5 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-sports-orange"
+              className="bg-gray-900 dark:bg-gray-900 light:bg-slate-100 text-white dark:text-white light:text-slate-900 rounded-lg px-3 py-1.5 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-sports-accent"
             >
               <option value="featured">Featured First</option>
               <option value="price-low">Price: Low to High</option>
               <option value="price-high">Price: High to Low</option>
-              <option value="rating">Top Rated</option>
             </select>
           </div>
         </div>
@@ -332,7 +314,7 @@ export default function ProductCatalog({
 
       {/* ── Product Grid ─────────────────────────────────────────────────── */}
       {filteredProducts.length === 0 ? (
-        <div className="text-center py-20 bg-[#101623] dark:bg-[#101623] light:bg-white rounded-3xl border border-gray-800 dark:border-gray-800 light:border-slate-200">
+        <div className="text-center py-20 bg-[#1A1A1A] dark:bg-[#1A1A1A] light:bg-white rounded-3xl border border-gray-800 dark:border-gray-800 light:border-slate-200">
           <div className="text-4xl mb-4">🏅</div>
           <p className="text-lg font-bold text-gray-300 dark:text-gray-300 light:text-slate-800">
             No items match your criteria
@@ -342,7 +324,7 @@ export default function ProductCatalog({
           </p>
           <button
             onClick={clearAll}
-            className="mt-4 px-5 py-2.5 bg-sports-orange text-white text-xs font-bold rounded-xl hover:bg-sports-orangeHover transition-colors"
+            className="mt-4 px-5 py-2.5 bg-sports-accent text-white text-xs font-bold rounded-xl hover:bg-sports-accentHover transition-colors"
           >
             Reset All Filters
           </button>
@@ -355,10 +337,10 @@ export default function ProductCatalog({
               <div
                 key={product.id}
                 onClick={() => onSelectProduct(product)}
-                className="group bg-[#101623] dark:bg-[#101623] light:bg-white rounded-2xl overflow-hidden border border-gray-800 dark:border-gray-800 light:border-slate-200 hover:border-sports-orange/70 transition-all duration-300 hover:shadow-2xl flex flex-col cursor-pointer"
+                className="group bg-[#1A1A1A] dark:bg-[#1A1A1A] light:bg-white rounded-2xl overflow-hidden border border-gray-800 dark:border-gray-800 light:border-slate-200 hover:border-sports-accent/70 transition-all duration-300 hover:shadow-2xl flex flex-col cursor-pointer"
               >
                 {/* Image */}
-                <div className="relative aspect-square overflow-hidden bg-gray-950">
+                <div className="relative aspect-[4/3] overflow-hidden bg-gray-950">
                   <img
                     src={product.images[0]}
                     alt={product.name}
@@ -366,13 +348,8 @@ export default function ProductCatalog({
                     loading="lazy"
                   />
                   <div className="absolute top-3 left-3 flex flex-col gap-1.5">
-                    {product.has3D && (
-                      <span className="bg-sports-orange text-white text-[10px] font-black uppercase px-2.5 py-1 rounded shadow-md tracking-wider">
-                        3D View
-                      </span>
-                    )}
                     {product.customizable && (
-                      <span className="bg-lime-500 text-black text-[10px] font-black uppercase px-2 py-0.5 rounded shadow-md">
+                      <span className="bg-red-600 text-white text-[10px] font-black uppercase px-2 py-0.5 rounded shadow-md">
                         Customizable
                       </span>
                     )}
@@ -386,12 +363,11 @@ export default function ProductCatalog({
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between text-xs text-gray-400 dark:text-gray-400 light:text-slate-500">
-                      <span className="uppercase text-lime-400 dark:text-lime-400 light:text-lime-700 font-black tracking-wider">
+                      <span className="uppercase text-red-500 dark:text-red-500 light:text-red-700 font-black tracking-wider">
                         {product.game || product.category}
                       </span>
-                      <span>★ {product.rating} ({product.reviewsCount})</span>
                     </div>
-                    <h3 className="text-sm sm:text-base font-bold text-white dark:text-white light:text-slate-900 mt-1 group-hover:text-sports-orange transition-colors line-clamp-2">
+                    <h3 className="text-sm sm:text-base font-bold text-white dark:text-white light:text-slate-900 mt-1 group-hover:text-sports-accent transition-colors line-clamp-2">
                       {product.name}
                     </h3>
                     <p className="text-xs text-gray-400 dark:text-gray-400 light:text-slate-600 mt-2 line-clamp-2 leading-relaxed">
@@ -411,7 +387,7 @@ export default function ProductCatalog({
                           </div>
                         )}
                       </div>
-                      <div className="text-xs font-bold text-gray-400 group-hover:text-sports-orange flex items-center gap-1">
+                      <div className="text-xs font-bold text-gray-400 group-hover:text-sports-accent flex items-center gap-1">
                         Inspect &rarr;
                       </div>
                     </div>
@@ -428,8 +404,8 @@ export default function ProductCatalog({
                         onClick={(e) => handleQuickAdd(e, product)}
                         className={`w-full py-2 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-1 ${
                           isJustAdded
-                            ? 'bg-lime-500 text-black'
-                            : 'bg-sports-orange hover:bg-sports-orangeHover text-white shadow-md shadow-orange-600/20'
+                            ? 'bg-red-600 text-white'
+                            : 'bg-sports-accent hover:bg-sports-accentHover text-white shadow-md shadow-red-700/20'
                         }`}
                       >
                         {isJustAdded ? (

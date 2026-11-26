@@ -44,12 +44,12 @@ export default function CartModal({ isOpen, onClose, onNavigateToPayments }) {
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-black/80 backdrop-blur-sm flex justify-end animate-in fade-in duration-200">
-      <div className="w-full max-w-xl bg-[#090D16] dark:bg-[#090D16] light:bg-white border-l border-gray-800 dark:border-gray-800 light:border-slate-200 h-full flex flex-col shadow-2xl transition-colors">
+      <div className="w-full max-w-xl bg-[#111111] dark:bg-[#111111] light:bg-white border-l border-gray-800 dark:border-gray-800 light:border-slate-200 h-full flex flex-col shadow-2xl transition-colors">
         
         {/* Header */}
-        <div className="p-5 border-b border-gray-800 dark:border-gray-800 light:border-slate-200 flex items-center justify-between bg-[#101623] dark:bg-[#101623] light:bg-slate-50">
+        <div className="p-5 border-b border-gray-800 dark:border-gray-800 light:border-slate-200 flex items-center justify-between bg-[#1A1A1A] dark:bg-[#1A1A1A] light:bg-slate-50">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-sports-orange/20 border border-sports-orange/30 text-sports-orange flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-sports-accent/20 border border-sports-accent/30 text-sports-accent flex items-center justify-center">
               <ShoppingBag className="w-5 h-5" />
             </div>
             <div>
@@ -82,7 +82,7 @@ export default function CartModal({ isOpen, onClose, onNavigateToPayments }) {
               </p>
               <button
                 onClick={onClose}
-                className="mt-2 px-5 py-2.5 bg-sports-orange text-white rounded-xl text-xs font-bold shadow-md"
+                className="mt-2 px-5 py-2.5 bg-sports-accent text-white rounded-xl text-xs font-bold shadow-md"
               >
                 Start Shopping
               </button>
@@ -92,7 +92,7 @@ export default function CartModal({ isOpen, onClose, onNavigateToPayments }) {
               {cart.map((item) => (
                 <div
                   key={item.cartItemId}
-                  className="p-4 rounded-2xl bg-[#101623] dark:bg-[#101623] light:bg-slate-50 border border-gray-800 dark:border-gray-800 light:border-slate-200 flex gap-4 items-start shadow-md"
+                  className="p-4 rounded-2xl bg-[#1A1A1A] dark:bg-[#1A1A1A] light:bg-slate-50 border border-gray-800 dark:border-gray-800 light:border-slate-200 flex gap-4 items-start shadow-md"
                 >
                   <img
                     src={item.image || '/assets/branding/logo.png'}
@@ -110,7 +110,7 @@ export default function CartModal({ isOpen, onClose, onNavigateToPayments }) {
                     </div>
 
                     {(item.customName || item.customNumber) && (
-                      <div className="mt-1 px-2 py-0.5 rounded bg-lime-500/20 border border-lime-500/30 text-[11px] text-lime-400 dark:text-lime-400 light:text-lime-700 font-black w-fit">
+                      <div className="mt-1 px-2 py-0.5 rounded bg-red-600/20 border border-red-600/30 text-[11px] text-red-500 dark:text-red-500 light:text-red-700 font-black w-fit">
                         Name: {item.customName} | #{item.customNumber}
                       </div>
                     )}
@@ -163,14 +163,14 @@ export default function CartModal({ isOpen, onClose, onNavigateToPayments }) {
                     placeholder="Your Full Name *"
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    className="px-3 py-2 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-slate-50 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-xs text-white dark:text-white light:text-slate-900 placeholder-gray-500 focus:outline-none focus:border-sports-orange"
+                    className="px-3 py-2 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-slate-50 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-xs text-white dark:text-white light:text-slate-900 placeholder-gray-500 focus:outline-none focus:border-sports-accent"
                   />
                   <input
                     type="text"
                     placeholder="Phone / WhatsApp Number *"
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
-                    className="px-3 py-2 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-slate-50 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-xs text-white dark:text-white light:text-slate-900 placeholder-gray-500 focus:outline-none focus:border-sports-orange"
+                    className="px-3 py-2 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-slate-50 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-xs text-white dark:text-white light:text-slate-900 placeholder-gray-500 focus:outline-none focus:border-sports-accent"
                   />
                 </div>
 
@@ -208,11 +208,11 @@ export default function CartModal({ isOpen, onClose, onNavigateToPayments }) {
                   placeholder="Complete Delivery Address & Landmark *"
                   value={deliveryAddress}
                   onChange={(e) => setDeliveryAddress(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-slate-50 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-xs text-white dark:text-white light:text-slate-900 placeholder-gray-500 focus:outline-none focus:border-sports-orange"
+                  className="w-full px-3 py-2 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-slate-50 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-xs text-white dark:text-white light:text-slate-900 placeholder-gray-500 focus:outline-none focus:border-sports-accent"
                 />
 
-                <div className="bg-lime-950/30 dark:bg-lime-950/30 light:bg-lime-50 border border-lime-500/30 p-3 rounded-xl text-[11px] text-lime-300 dark:text-lime-300 light:text-lime-900 flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5 text-lime-400" />
+                <div className="bg-red-950/30 dark:bg-red-950/30 light:bg-red-50 border border-red-600/30 p-3 rounded-xl text-[11px] text-red-300 dark:text-red-300 light:text-red-900 flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5 text-red-500" />
                   <span>
                     Direct WhatsApp order summary will be sent to <strong>+92 318 5052449</strong> for verification and order confirmation.
                   </span>
@@ -224,7 +224,7 @@ export default function CartModal({ isOpen, onClose, onNavigateToPayments }) {
 
         {/* Footer actions */}
         {cart.length > 0 && (
-          <div className="p-5 border-t border-gray-800 dark:border-gray-800 light:border-slate-200 bg-[#101623] dark:bg-[#101623] light:bg-slate-50 space-y-4">
+          <div className="p-5 border-t border-gray-800 dark:border-gray-800 light:border-slate-200 bg-[#1A1A1A] dark:bg-[#1A1A1A] light:bg-slate-50 space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-xs text-gray-400 dark:text-gray-400 light:text-slate-500 font-bold">Total Order Amount:</span>

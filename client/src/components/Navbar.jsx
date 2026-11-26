@@ -30,8 +30,8 @@ export default function Navbar({ activePage, setActivePage, openCart, onGameSele
   // ── Standard page nav links ─────────────────────────────────────────────
   const navLinks = [
     { id: 'home',      label: 'Home'                               },
-    { id: 'customizer',label: 'Custom Jersey Hub', badge: '3D'    },
-    { id: 'about',     label: 'About Owners'                       },
+    { id: 'customizer',label: 'Custom Jersey Hub'               },
+    { id: 'about',     label: 'About Us'                           },
     { id: 'payments',  label: 'Payment Accounts'                   },
     { id: 'contact',   label: 'Store & Location'                   },
   ];
@@ -94,16 +94,16 @@ export default function Navbar({ activePage, setActivePage, openCart, onGameSele
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-50 transition-colors duration-200 border-b backdrop-blur-xl bg-[#080C14]/95 dark:bg-[#080C14]/95 border-gray-800/80 light:bg-white/95 light:border-slate-200/90 text-gray-100 dark:text-gray-100"
+      className="sticky top-0 z-50 transition-colors duration-200 border-b backdrop-blur-xl bg-[#111111]/95 dark:bg-[#111111]/95 border-gray-800/80 light:bg-white/95 light:border-slate-200/90 text-gray-100 dark:text-gray-100"
     >
 
       {/* ── Announcement Bar ─────────────────────────────────────────────── */}
-      <div className="bg-gradient-to-r from-sports-orange via-sports-red to-sports-lime text-black text-[11px] sm:text-xs font-black py-1.5 px-4 text-center tracking-wider flex justify-center items-center gap-3 shadow-sm">
+      <div className="bg-gradient-to-r from-sports-accent via-sports-red to-sports-accent text-white text-[11px] sm:text-xs font-black py-1.5 px-4 text-center tracking-wider flex justify-center items-center gap-3 shadow-sm">
         <span className="flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5 fill-black" />
+          <Sparkles className="w-3.5 h-3.5 fill-white" />
           AR SPORTS ISLAMABAD &bull; SUBLIMATIONS HUB &amp; HARD-BALL CRICKET EQUIPMENT
         </span>
-        <span className="hidden md:inline text-black/50">|</span>
+        <span className="hidden md:inline text-white/60">|</span>
         <a
           href={`https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent('Salam AR Sports! I want to inquire about custom sportswear kits.')}`}
           target="_blank"
@@ -123,7 +123,7 @@ export default function Navbar({ activePage, setActivePage, openCart, onGameSele
             onClick={() => handleNavClick('home')}
             className="flex items-center gap-3 cursor-pointer group select-none flex-shrink-0"
           >
-            <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-black to-gray-900 dark:from-black dark:to-gray-900 p-1 border border-sports-borderDark dark:border-sports-borderDark light:border-slate-200 shadow-xl group-hover:border-lime-500/80 transition-all">
+            <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-black to-gray-900 dark:from-black dark:to-gray-900 p-1 border border-sports-borderDark dark:border-sports-borderDark light:border-slate-200 shadow-xl group-hover:border-red-600/80 transition-all">
               <img
                 src={BUSINESS_CONFIG.logo}
                 alt={BUSINESS_CONFIG.name}
@@ -132,9 +132,9 @@ export default function Navbar({ activePage, setActivePage, openCart, onGameSele
             </div>
             <div>
               <div className="font-heading font-black text-xl tracking-wide flex items-center gap-1.5 leading-none text-white dark:text-white light:text-slate-900">
-                <span className="text-sports-orange">AR</span>
+                <span className="text-sports-accent">AR</span>
                 <span>SPORTS</span>
-                <span className="text-[9px] bg-lime-500/20 text-lime-400 dark:text-lime-400 light:text-lime-700 font-extrabold px-1.5 py-0.5 rounded-full border border-lime-500/30">
+                <span className="text-[9px] bg-red-600/20 text-red-500 dark:text-red-500 light:text-red-700 font-extrabold px-1.5 py-0.5 rounded-full border border-red-600/30">
                   ISB
                 </span>
               </div>
@@ -157,7 +157,7 @@ export default function Navbar({ activePage, setActivePage, openCart, onGameSele
                 className={`
                   flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all
                   ${isGameActive || activeMegaGame
-                    ? 'bg-sports-orange/15 text-sports-orange font-black'
+                    ? 'bg-sports-accent/15 text-sports-accent font-black'
                     : 'text-gray-300 dark:text-gray-300 light:text-slate-600 hover:text-white hover:bg-white/5'
                   }
                 `}
@@ -175,7 +175,7 @@ export default function Navbar({ activePage, setActivePage, openCart, onGameSele
                   onMouseLeave={closeMegaDelayed}
                   className="absolute top-full left-0 pt-2 z-50"
                 >
-                  <div className="flex flex-col gap-0.5 bg-[#06090F] border border-gray-800/80 rounded-xl shadow-2xl p-1.5 min-w-[160px]">
+                  <div className="flex flex-col gap-0.5 bg-[#0A0A0A] border border-gray-800/80 rounded-xl shadow-2xl p-1.5 min-w-[160px]">
                     {GAMES.map((g) => (
                       <button
                         key={g.id}
@@ -214,13 +214,13 @@ export default function Navbar({ activePage, setActivePage, openCart, onGameSele
                   onClick={() => handleNavClick(link.id)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all relative flex items-center gap-1.5 ${
                     isActive
-                      ? 'bg-sports-orange/15 text-sports-orange font-black'
+                      ? 'bg-sports-accent/15 text-sports-accent font-black'
                       : 'text-gray-300 dark:text-gray-300 light:text-slate-600 hover:text-white hover:bg-white/5'
                   }`}
                 >
                   <span>{link.label}</span>
                   {link.badge && (
-                    <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded bg-lime-500 text-black shadow">
+                    <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded bg-red-600 text-white shadow">
                       {link.badge}
                     </span>
                   )}
@@ -235,7 +235,7 @@ export default function Navbar({ activePage, setActivePage, openCart, onGameSele
             {/* Theme toggle */}
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-xl border border-gray-800 dark:border-gray-800 light:border-slate-300 bg-gray-900/80 dark:bg-gray-900/80 light:bg-slate-100 text-gray-200 dark:text-gray-200 light:text-slate-800 hover:text-lime-400 transition-all shadow-md group"
+              className="p-2 rounded-xl border border-gray-800 dark:border-gray-800 light:border-slate-300 bg-gray-900/80 dark:bg-gray-900/80 light:bg-slate-100 text-gray-200 dark:text-gray-200 light:text-slate-800 hover:text-red-500 transition-all shadow-md group"
               aria-label="Toggle Theme"
               title={isDark ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
             >
@@ -260,7 +260,7 @@ export default function Navbar({ activePage, setActivePage, openCart, onGameSele
               href={`https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent('Salam AR Sports! I want to order sports equipment.')}`}
               target="_blank"
               rel="noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-lime-500/15 text-lime-400 dark:text-lime-400 light:text-lime-800 border border-lime-500/30 hover:bg-lime-500 hover:text-black font-extrabold text-xs transition-all shadow-sm"
+              className="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-red-600/15 text-red-500 dark:text-red-500 light:text-red-800 border border-red-600/30 hover:bg-red-600 hover:text-white font-extrabold text-xs transition-all shadow-sm"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>WhatsApp</span>
@@ -269,12 +269,12 @@ export default function Navbar({ activePage, setActivePage, openCart, onGameSele
             {/* Cart */}
             <button
               onClick={openCart}
-              className="relative p-2.5 rounded-xl bg-gradient-to-r from-sports-orange to-red-600 hover:from-sports-orangeHover hover:to-red-700 text-white font-bold transition-all shadow-lg shadow-orange-600/25 group"
+              className="relative p-2.5 rounded-xl bg-gradient-to-r from-sports-accent to-red-600 hover:from-sports-accentHover hover:to-red-700 text-white font-bold transition-all shadow-lg shadow-red-700/25 group"
               aria-label="View Shopping Cart"
             >
               <ShoppingBag className="w-4 h-4 group-hover:scale-110 transition-transform" />
               {totalItems > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 bg-lime-400 text-black font-black text-[11px] w-5 h-5 rounded-full flex items-center justify-center border-2 border-black shadow animate-bounce">
+                <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white font-black text-[11px] w-5 h-5 rounded-full flex items-center justify-center border-2 border-black shadow animate-bounce">
                   {totalItems}
                 </span>
               )}
@@ -305,7 +305,7 @@ export default function Navbar({ activePage, setActivePage, openCart, onGameSele
 
       {/* ── Mobile Drawer ───────────────────────────────────────────────── */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#060A12] dark:bg-[#060A12] light:bg-white border-b border-gray-800 dark:border-gray-800 light:border-slate-200 px-4 pt-3 pb-6 shadow-2xl max-h-[80vh] overflow-y-auto">
+        <div className="lg:hidden bg-[#0A0A0A] dark:bg-[#0A0A0A] light:bg-white border-b border-gray-800 dark:border-gray-800 light:border-slate-200 px-4 pt-3 pb-6 shadow-2xl max-h-[80vh] overflow-y-auto">
 
           {/* Shop by Game accordion */}
           <div className="mb-3">
@@ -324,7 +324,7 @@ export default function Navbar({ activePage, setActivePage, openCart, onGameSele
                   }}
                   className={`flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-sm font-bold transition-all ${
                     mobileGameOpen === g.id
-                      ? 'bg-sports-orange/15 text-sports-orange border-l-4 border-sports-orange'
+                      ? 'bg-sports-accent/15 text-sports-accent border-l-4 border-sports-accent'
                       : 'text-gray-300 dark:text-gray-300 light:text-slate-700 hover:bg-gray-800 dark:hover:bg-gray-800 light:hover:bg-slate-100'
                   }`}
                 >
@@ -341,7 +341,7 @@ export default function Navbar({ activePage, setActivePage, openCart, onGameSele
                   <div className="ml-4 mt-1 space-y-0.5 border-l-2 border-gray-800 pl-3 pb-2">
                     <button
                       onClick={() => handleGameNavigate(g.id, null, null)}
-                      className="w-full text-left px-3 py-2 rounded-lg text-[12px] font-black text-lime-400 hover:bg-lime-500/10 transition-colors"
+                      className="w-full text-left px-3 py-2 rounded-lg text-[12px] font-black text-red-500 hover:bg-red-600/10 transition-colors"
                     >
                       → Shop All {GAME_MENU[g.id].label}
                     </button>
@@ -373,13 +373,13 @@ export default function Navbar({ activePage, setActivePage, openCart, onGameSele
               onClick={() => handleNavClick(link.id)}
               className={`flex items-center justify-between w-full text-left px-4 py-3 rounded-xl text-sm font-bold transition-all mb-0.5 ${
                 activePage === link.id
-                  ? 'bg-sports-orange/20 text-sports-orange border-l-4 border-sports-orange'
+                  ? 'bg-sports-accent/20 text-sports-accent border-l-4 border-sports-accent'
                   : 'text-gray-300 dark:text-gray-300 light:text-slate-700 hover:bg-gray-800 dark:hover:bg-gray-800 light:hover:bg-slate-100'
               }`}
             >
               <span>{link.label}</span>
               {link.badge && (
-                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-lime-400 text-black">
+                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-red-500 text-white">
                   {link.badge}
                 </span>
               )}
@@ -392,7 +392,7 @@ export default function Navbar({ activePage, setActivePage, openCart, onGameSele
               href={`https://wa.me/${BUSINESS_CONFIG.whatsappNumber}`}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-center gap-2 w-full py-3 bg-lime-500 hover:bg-lime-400 text-black rounded-xl font-black text-xs shadow-lg transition-all"
+              className="flex items-center justify-center gap-2 w-full py-3 bg-red-600 hover:bg-red-500 text-white rounded-xl font-black text-xs shadow-lg transition-all"
             >
               <MessageSquare className="w-4 h-4" />
               WhatsApp Chat ({BUSINESS_CONFIG.whatsappDisplay})

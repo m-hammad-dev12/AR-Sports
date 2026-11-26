@@ -17,7 +17,7 @@ export default function AboutUsView({ setActivePage }) {
       
       {/* Brand Hero */}
       <section className="text-center max-w-3xl mx-auto space-y-4">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sports-orange/15 border border-sports-orange/30 text-sports-orange text-xs font-black uppercase tracking-wider">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sports-accent/15 border border-sports-accent/30 text-sports-accent text-xs font-black uppercase tracking-wider">
           <Award className="w-3.5 h-3.5" />
           <span>About AR Sports Islamabad</span>
         </div>
@@ -32,7 +32,7 @@ export default function AboutUsView({ setActivePage }) {
       {/* Leadership / Owners Section */}
       <section className="space-y-8">
         <div className="text-center">
-          <span className="text-xs uppercase text-lime-400 dark:text-lime-400 light:text-lime-700 font-black tracking-wider">
+          <span className="text-xs uppercase text-red-500 dark:text-red-500 light:text-red-700 font-black tracking-wider">
             Founders & Leadership
           </span>
           <h2 className="text-2xl sm:text-4xl font-heading font-black text-white dark:text-white light:text-slate-900 mt-1">
@@ -47,9 +47,9 @@ export default function AboutUsView({ setActivePage }) {
           {BUSINESS_CONFIG.owners.map((owner, idx) => (
             <div
               key={idx}
-              className="bg-[#101623] dark:bg-[#101623] light:bg-white rounded-3xl p-6 sm:p-8 border border-gray-800 dark:border-gray-800 light:border-slate-200 flex flex-col items-center text-center space-y-4 shadow-2xl"
+              className="bg-[#1A1A1A] dark:bg-[#1A1A1A] light:bg-white rounded-3xl p-6 sm:p-8 border border-gray-800 dark:border-gray-800 light:border-slate-200 flex flex-col items-center text-center space-y-4 shadow-2xl"
             >
-              <div className="relative w-32 h-32 rounded-2xl overflow-hidden border-2 border-sports-orange/40 p-1 bg-black">
+              <div className="relative w-32 h-32 rounded-2xl overflow-hidden border-2 border-sports-accent/40 p-1 bg-black">
                 <img
                   src={owner.image}
                   alt={owner.name}
@@ -58,11 +58,11 @@ export default function AboutUsView({ setActivePage }) {
               </div>
 
               <div>
-                <span className="px-3 py-1 bg-sports-orange/15 text-sports-orange border border-sports-orange/30 text-xs font-black rounded-full">
+                <span className="px-3 py-1 bg-sports-accent/15 text-sports-accent border border-sports-accent/30 text-xs font-black rounded-full">
                   {owner.roleBadge}
                 </span>
                 <h3 className="text-xl font-black text-white dark:text-white light:text-slate-900 mt-2">{owner.name}</h3>
-                <p className="text-xs font-bold text-lime-400 dark:text-lime-400 light:text-lime-700 mt-0.5">{owner.title}</p>
+                <p className="text-xs font-bold text-red-500 dark:text-red-500 light:text-red-700 mt-0.5">{owner.title}</p>
               </div>
 
               <p className="text-xs sm:text-sm text-gray-300 dark:text-gray-300 light:text-slate-600 leading-relaxed">
@@ -70,7 +70,7 @@ export default function AboutUsView({ setActivePage }) {
               </p>
 
               <div className="pt-2 w-full border-t border-gray-800 dark:border-gray-800 light:border-slate-200 flex items-center justify-center gap-2 text-xs text-gray-400 dark:text-gray-400 light:text-slate-500 font-bold">
-                <CheckCircle2 className="w-4 h-4 text-lime-400" />
+                <CheckCircle2 className="w-4 h-4 text-red-500" />
                 <span>Verified Business Founder</span>
               </div>
             </div>
@@ -79,7 +79,7 @@ export default function AboutUsView({ setActivePage }) {
       </section>
 
       {/* Showroom CTA */}
-      <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-sports-orange/20 via-[#101623] to-black dark:from-sports-orange/20 dark:via-[#101623] dark:to-black light:from-orange-50 light:to-white border border-sports-orange/40 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
+      <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-sports-accent/20 via-[#1A1A1A] to-black dark:from-sports-accent/20 dark:via-[#1A1A1A] dark:to-black light:from-red-50 light:to-white border border-sports-accent/40 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
         <div>
           <h3 className="text-2xl font-heading font-black text-white dark:text-white light:text-slate-900">
             VISIT OUR RAWALPINDI SHOWROOM
@@ -93,7 +93,7 @@ export default function AboutUsView({ setActivePage }) {
             setActivePage('contact');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="px-6 py-3.5 bg-sports-orange hover:bg-sports-orangeHover text-white rounded-xl text-xs font-black transition-all shadow-lg shadow-orange-600/30 whitespace-nowrap"
+          className="px-6 py-3.5 bg-sports-accent hover:bg-sports-accentHover text-white rounded-xl text-xs font-black transition-all shadow-lg shadow-red-700/30 whitespace-nowrap"
         >
           View Map & Contact Details
         </button>

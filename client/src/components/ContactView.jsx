@@ -10,6 +10,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../data/businessConfig';
+import SocialLinks from './SocialLinks';
 
 export default function ContactView() {
   const [formName, setFormName] = useState('');
@@ -28,7 +29,7 @@ export default function ContactView() {
       
       {/* Title */}
       <div className="text-center max-w-3xl mx-auto space-y-2">
-        <span className="text-xs font-black uppercase text-lime-400 dark:text-lime-400 light:text-lime-700 tracking-wider">
+        <span className="text-xs font-black uppercase text-red-500 dark:text-red-500 light:text-red-700 tracking-wider">
           Direct Customer Service
         </span>
         <h1 className="text-3xl sm:text-6xl font-heading font-black text-white dark:text-white light:text-slate-900 tracking-tight">
@@ -44,7 +45,7 @@ export default function ContactView() {
         {/* Left Column: Direct Contacts & Store Details */}
         <div className="lg:col-span-5 space-y-6">
           
-          <div className="bg-[#101623] dark:bg-[#101623] light:bg-white rounded-3xl p-6 sm:p-8 border border-gray-800 dark:border-gray-800 light:border-slate-200 space-y-6 shadow-2xl">
+          <div className="bg-[#1A1A1A] dark:bg-[#1A1A1A] light:bg-white rounded-3xl p-6 sm:p-8 border border-gray-800 dark:border-gray-800 light:border-slate-200 space-y-6 shadow-2xl">
             <h3 className="text-xl font-heading font-black text-white dark:text-white light:text-slate-900 border-b border-gray-800 dark:border-gray-800 light:border-slate-200 pb-4">
               SHOWROOM & WORKSHOP
             </h3>
@@ -52,7 +53,7 @@ export default function ContactView() {
             <div className="space-y-4 text-xs sm:text-sm">
               
               <div className="flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-xl bg-sports-orange/15 border border-sports-orange/30 text-sports-orange flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-9 h-9 rounded-xl bg-sports-accent/15 border border-sports-accent/30 text-sports-accent flex items-center justify-center flex-shrink-0 mt-0.5">
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
@@ -62,7 +63,7 @@ export default function ContactView() {
                     href="https://maps.google.com/?q=Car+Chowk+Rawalpindi"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-sports-orange font-bold hover:underline mt-1.5"
+                    className="inline-flex items-center gap-1 text-xs text-sports-accent font-bold hover:underline mt-1.5"
                   >
                     <span>Open in Google Maps</span>
                     <ExternalLink className="w-3 h-3" />
@@ -71,7 +72,7 @@ export default function ContactView() {
               </div>
 
               <div className="flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-xl bg-lime-500/15 border border-lime-500/30 text-lime-400 dark:text-lime-400 light:text-lime-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-9 h-9 rounded-xl bg-red-600/15 border border-red-600/30 text-red-500 dark:text-red-500 light:text-red-700 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <MessageSquare className="w-4 h-4" />
                 </div>
                 <div>
@@ -94,7 +95,7 @@ export default function ContactView() {
               </div>
 
               <div className="flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-9 h-9 rounded-xl bg-red-600/15 border border-red-600/30 text-red-500 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <Clock className="w-4 h-4" />
                 </div>
                 <div>
@@ -110,11 +111,18 @@ export default function ContactView() {
                 href={`https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent("Salam AR Sports! I want to visit your showroom / inquire about products.")}`}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full py-3.5 bg-lime-500 hover:bg-lime-400 text-black rounded-xl font-black text-xs flex items-center justify-center gap-2 transition-all shadow-lg"
+                className="w-full py-3.5 bg-red-600 hover:bg-red-500 text-white rounded-xl font-black text-xs flex items-center justify-center gap-2 transition-all shadow-lg"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>Message on WhatsApp Now</span>
               </a>
+            </div>
+
+            <div className="pt-2 border-t border-gray-800 dark:border-gray-800 light:border-slate-200">
+              <span className="text-xs font-black uppercase text-gray-400 dark:text-gray-400 light:text-slate-600 tracking-wider block mb-2">
+                Follow AR Sports
+              </span>
+              <SocialLinks />
             </div>
           </div>
 
@@ -124,7 +132,7 @@ export default function ContactView() {
         <div className="lg:col-span-7 space-y-6">
           
           {/* Quick Contact Form */}
-          <div className="bg-[#101623] dark:bg-[#101623] light:bg-white rounded-3xl p-6 sm:p-8 border border-gray-800 dark:border-gray-800 light:border-slate-200 shadow-2xl space-y-4">
+          <div className="bg-[#1A1A1A] dark:bg-[#1A1A1A] light:bg-white rounded-3xl p-6 sm:p-8 border border-gray-800 dark:border-gray-800 light:border-slate-200 shadow-2xl space-y-4">
             <h3 className="text-xl font-heading font-black text-white dark:text-white light:text-slate-900">
               SEND DIRECT INQUIRY
             </h3>
@@ -142,7 +150,7 @@ export default function ContactView() {
                     placeholder="e.g. Asad Ullah"
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-slate-50 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-xs text-white dark:text-white light:text-slate-900 focus:outline-none focus:border-sports-orange"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-slate-50 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-xs text-white dark:text-white light:text-slate-900 focus:outline-none focus:border-sports-accent"
                   />
                 </div>
                 <div>
@@ -153,7 +161,7 @@ export default function ContactView() {
                     placeholder="e.g. 0300 1234567"
                     value={formPhone}
                     onChange={(e) => setFormPhone(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-slate-50 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-xs text-white dark:text-white light:text-slate-900 focus:outline-none focus:border-sports-orange"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-slate-50 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-xs text-white dark:text-white light:text-slate-900 focus:outline-none focus:border-sports-accent"
                   />
                 </div>
               </div>
@@ -182,13 +190,13 @@ export default function ContactView() {
                   placeholder="Tell us what items or quantities you need..."
                   value={formMessage}
                   onChange={(e) => setFormMessage(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-slate-50 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-xs text-white dark:text-white light:text-slate-900 focus:outline-none focus:border-sports-orange"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-slate-50 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-xs text-white dark:text-white light:text-slate-900 focus:outline-none focus:border-sports-accent"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3.5 bg-sports-orange hover:bg-sports-orangeHover text-white rounded-xl font-black text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-orange-600/30"
+                className="w-full py-3.5 bg-sports-accent hover:bg-sports-accentHover text-white rounded-xl font-black text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-red-700/30"
               >
                 <Send className="w-4 h-4" />
                 <span>Send Inquiry via WhatsApp</span>
@@ -197,17 +205,17 @@ export default function ContactView() {
           </div>
 
           {/* Google Maps Container */}
-          <div className="bg-[#101623] dark:bg-[#101623] light:bg-white rounded-3xl p-4 border border-gray-800 dark:border-gray-800 light:border-slate-200 overflow-hidden shadow-2xl">
+          <div className="bg-[#1A1A1A] dark:bg-[#1A1A1A] light:bg-white rounded-3xl p-4 border border-gray-800 dark:border-gray-800 light:border-slate-200 overflow-hidden shadow-2xl">
             <div className="flex items-center justify-between pb-3 px-2">
               <span className="text-xs font-bold text-gray-300 dark:text-gray-300 light:text-slate-800 flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-sports-orange" />
+                <MapPin className="w-3.5 h-3.5 text-sports-accent" />
                 Car Chowk, High Court Road, Rawalpindi
               </span>
               <a
                 href="https://maps.google.com/?q=Car+Chowk+Rawalpindi"
                 target="_blank"
                 rel="noreferrer"
-                className="text-[11px] text-sports-orange font-bold hover:underline"
+                className="text-[11px] text-sports-accent font-bold hover:underline"
               >
                 Open Full Map &rarr;
               </a>

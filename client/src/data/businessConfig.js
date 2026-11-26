@@ -1,7 +1,7 @@
 export const BUSINESS_CONFIG = {
   name: "AR Sports Islamabad",
   legalName: "AR World Sports & Sublimations",
-  tagline: "Sublimations Sports Kits Hub & Championship Equipment",
+  tagline: "Sublimations Sports Kits Hub & Premium Sports Equipment",
   description: "Rawalpindi & Islamabad's premier sports manufacturer and supplier. Custom sublimation football, cricket, volleyball & badminton team kits, plus high-grade athletic equipment.",
   logo: "/assets/branding/logo.png",
   logoFull: "/assets/branding/ar-world-sports-logo.png",
@@ -15,6 +15,17 @@ export const BUSINESS_CONFIG = {
   phone: "+92 318 5052449",
   email: "ownerriyazhusn345@gmail.com",
   emailAlternate: "riyazhusn345@gmail.com",
+
+  // Official social profiles (verified handles).
+  // Facebook & LinkedIn are intentionally omitted: no verified profile URL
+  // exists on file (client-info/social-media.md is blank) — do not link
+  // generic homepages in their place.
+  socials: {
+    instagram: "https://www.instagram.com/arsportsislamabad1",
+    tiktok: "https://www.tiktok.com/@arsportsislamabad",
+    threads: "https://www.threads.net/@arsportsislamabad1",
+    x: "https://x.com/arsportsis",
+  },
   
   // Physical Store Address
   address: "Jmal Plaza, Shop #3, High Court Road, Near Car Chowk (Near Allied Bank), Rawalpindi, Pakistan",
@@ -74,7 +85,7 @@ export const BUSINESS_CONFIG = {
         type: "Direct IBAN",
         accountNumber: "PK06MSHQ0000089120174079",
         accountTitle: "RIAZ HUSSAIN KHAN",
-        badgeColor: "bg-orange-500/10 text-orange-400 border-orange-500/30",
+        badgeColor: "bg-red-600/10 text-red-500 border-red-600/30",
         icon: "CreditCard"
       }
     ],

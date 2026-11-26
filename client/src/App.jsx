@@ -72,7 +72,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <CartProvider>
-        <div className="min-h-screen flex flex-col bg-[#080C14] dark:bg-[#080C14] light:bg-[#F8FAFC] text-gray-100 dark:text-gray-100 light:text-slate-900 font-sans selection:bg-sports-orange selection:text-white transition-colors duration-200">
+        <div className="min-h-screen flex flex-col bg-[#111111] dark:bg-[#111111] light:bg-[#F8FAFC] text-gray-100 dark:text-gray-100 light:text-slate-900 font-sans selection:bg-sports-accent selection:text-white transition-colors duration-200">
 
           {/* Navigation Bar */}
           <Navbar

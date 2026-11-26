@@ -11,7 +11,7 @@ import {
   Layers,
   Flame
 } from 'lucide-react';
-import Product3DViewer from './Product3DViewer';
+import JerseyPreview from './JerseyPreview';
 import { BUSINESS_CONFIG } from '../data/businessConfig';
 import { useCart } from '../context/CartContext';
 
@@ -20,7 +20,7 @@ export default function CustomJerseyDesigner({ onOpenCart }) {
   const [playerNumber, setPlayerNumber] = useState('10');
   const [kitSport, setKitSport] = useState('Cricket'); // Cricket, Football, Volleyball, Badminton
   const [selectedSize, setSelectedSize] = useState('L (42)');
-  const [selectedColorHex, setSelectedColorHex] = useState('#84CC16'); // default electric lime
+  const [selectedColorHex, setSelectedColorHex] = useState('#D62828'); // default brand red
   const [collarStyle, setCollarStyle] = useState('V-Neck Ribbed');
   const [fabricType, setFabricType] = useState('Pro Micro-Mesh DryFit');
   const [sleeveType, setSleeveType] = useState('Short Sleeves');
@@ -30,11 +30,12 @@ export default function CustomJerseyDesigner({ onOpenCart }) {
 
   const { addToCart } = useCart();
 
+  // Brand colourways — black / white / light grey / deep red, plus team colours.
   const colorPalette = [
-    { name: 'Electric Lime', hex: '#84CC16', desc: 'Championship Lime Green' },
-    { name: 'Flame Orange', hex: '#FF5722', desc: 'High Intensity Match Orange' },
-    { name: 'Royal Blue', hex: '#2563EB', desc: 'Championship Deep Blue' },
+    { name: 'Championship Red', hex: '#D62828', desc: 'AR Sports brand red' },
     { name: 'Stealth Black', hex: '#111827', desc: 'Tactical Matte Black' },
+    { name: 'Royal Blue', hex: '#2563EB', desc: 'Championship Deep Blue' },
+    { name: 'Emerald Green', hex: '#059669', desc: 'Tournament Emerald Green' },
     { name: 'Victory Gold', hex: '#EAB308', desc: 'Solar Tournament Gold' },
     { name: 'Pure White', hex: '#F8FAFC', desc: 'Classic Cricket Whites' },
   ];
@@ -82,51 +83,34 @@ export default function CustomJerseyDesigner({ onOpenCart }) {
       
       {/* Title Header */}
       <div className="text-center max-w-3xl mx-auto mb-10 space-y-2">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lime-500/15 border border-lime-500/30 text-lime-400 dark:text-lime-400 light:text-lime-700 text-xs font-black uppercase tracking-wider">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/15 border border-red-600/30 text-red-500 dark:text-red-500 light:text-red-700 text-xs font-black uppercase tracking-wider">
           <Flame className="w-3.5 h-3.5" />
-          <span>Interactive 3D Sublimation Studio</span>
+          <span>Custom Sublimation Studio</span>
         </div>
         <h1 className="text-3xl sm:text-6xl font-heading font-black text-white dark:text-white light:text-slate-900 tracking-tight">
           CUSTOM JERSEY & SQUAD KIT DESIGNER
         </h1>
         <p className="text-sm sm:text-base text-gray-300 dark:text-gray-300 light:text-slate-600">
-          Personalize player names, squad numbers, collar cuts, and colorways with real-time 3D rotation before confirming your order via WhatsApp.
+          Personalize player names, squad numbers, collar cuts, and colorways with a live 2D preview before confirming your order via WhatsApp.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
-        {/* Left Column: 3D Preview Frame & Live Badge */}
+        {/* Left Column: Live Preview Frame */}
         <div className="lg:col-span-7 space-y-4">
           
-          <div className="relative">
-            {/* 3D Component with controls */}
-            <Product3DViewer
-              modelType={kitSport === 'Football' ? 'football-jersey' : 'cricket-jersey'}
-              color={selectedColorHex}
-              playerNumber={playerNumber || '00'}
-              playerName={playerName || 'PLAYER'}
-              heightClass="h-96 sm:h-[480px]"
-            />
-
-            {/* Live Jersey Preview Overlay Simulation */}
-            <div className="absolute bottom-6 right-6 bg-black/85 backdrop-blur-md p-4 rounded-2xl border border-white/10 shadow-2xl text-right max-w-xs pointer-events-none">
-              <span className="text-[10px] text-gray-400 font-bold uppercase block">Live Jersey Stamp</span>
-              <div className="text-2xl font-black text-white tracking-wider">
-                {playerName.toUpperCase() || 'PLAYER'}
-              </div>
-              <div className="text-4xl font-heading font-black text-sports-orange leading-none">
-                {playerNumber || '00'}
-              </div>
-              <div className="text-xs text-lime-400 font-black mt-1">
-                {kitSport} &bull; {selectedSize}
-              </div>
-            </div>
-          </div>
+          <JerseyPreview
+            color={selectedColorHex}
+            playerName={playerName || 'PLAYER'}
+            playerNumber={playerNumber || '00'}
+            kitSport={kitSport}
+            size={selectedSize}
+          />
 
           {/* Guarantee Note */}
-          <div className="bg-[#101623] dark:bg-[#101623] light:bg-white p-4 rounded-2xl border border-gray-800 dark:border-gray-800 light:border-slate-200 text-xs text-gray-400 dark:text-gray-400 light:text-slate-600 flex items-start gap-3 shadow-md">
-            <Shield className="w-5 h-5 text-lime-400 flex-shrink-0 mt-0.5" />
+          <div className="bg-[#1A1A1A] dark:bg-[#1A1A1A] light:bg-white p-4 rounded-2xl border border-gray-800 dark:border-gray-800 light:border-slate-200 text-xs text-gray-400 dark:text-gray-400 light:text-slate-600 flex items-start gap-3 shadow-md">
+            <Shield className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
             <div>
               <span className="font-bold text-white dark:text-white light:text-slate-900 block">Sublimation Zero-Fade Guarantee:</span>
               Dyes are vacuum-infused into performance poly fibers at 200°C. Never flakes, peels, or fades during matches or washes.
@@ -136,7 +120,7 @@ export default function CustomJerseyDesigner({ onOpenCart }) {
         </div>
 
         {/* Right Column: Customization Controls */}
-        <div className="lg:col-span-5 bg-[#101623] dark:bg-[#101623] light:bg-white rounded-3xl p-6 sm:p-8 border border-gray-800 dark:border-gray-800 light:border-slate-200 space-y-6 shadow-2xl">
+        <div className="lg:col-span-5 bg-[#1A1A1A] dark:bg-[#1A1A1A] light:bg-white rounded-3xl p-6 sm:p-8 border border-gray-800 dark:border-gray-800 light:border-slate-200 space-y-6 shadow-2xl">
           
           {/* Sport Selector */}
           <div>
@@ -150,7 +134,7 @@ export default function CustomJerseyDesigner({ onOpenCart }) {
                   onClick={() => setKitSport(sport)}
                   className={`py-2 px-3 rounded-xl text-xs font-bold transition-all ${
                     kitSport === sport
-                      ? 'bg-sports-orange text-white shadow-md font-black'
+                      ? 'bg-sports-accent text-white shadow-md font-black'
                       : 'bg-gray-800 dark:bg-gray-800 light:bg-slate-100 text-gray-300 dark:text-gray-300 light:text-slate-700 hover:bg-gray-700'
                   }`}
                 >
@@ -172,7 +156,7 @@ export default function CustomJerseyDesigner({ onOpenCart }) {
                 value={playerName}
                 onChange={(e) => setPlayerName(e.target.value.toUpperCase())}
                 placeholder="e.g. KHAN"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-slate-50 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-white dark:text-white light:text-slate-900 font-bold text-sm uppercase focus:outline-none focus:border-sports-orange"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-slate-50 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-white dark:text-white light:text-slate-900 font-bold text-sm uppercase focus:outline-none focus:border-sports-accent"
               />
             </div>
             <div>
@@ -185,7 +169,7 @@ export default function CustomJerseyDesigner({ onOpenCart }) {
                 value={playerNumber}
                 onChange={(e) => setPlayerNumber(e.target.value.replace(/\D/g, ''))}
                 placeholder="e.g. 10"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-slate-50 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-white dark:text-white light:text-slate-900 font-heading font-black text-lg text-center focus:outline-none focus:border-sports-orange"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-slate-50 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-white dark:text-white light:text-slate-900 font-heading font-black text-lg text-center focus:outline-none focus:border-sports-accent"
               />
             </div>
           </div>
@@ -194,7 +178,7 @@ export default function CustomJerseyDesigner({ onOpenCart }) {
           <div>
             <label className="text-xs font-black uppercase text-gray-400 dark:text-gray-400 light:text-slate-500 tracking-wider block mb-2 flex items-center justify-between">
               <span>2. Select Colorway:</span>
-              <span className="text-lime-400 dark:text-lime-400 light:text-lime-700 font-black text-[11px]">
+              <span className="text-red-500 dark:text-red-500 light:text-red-700 font-black text-[11px]">
                 {colorPalette.find(c => c.hex === selectedColorHex)?.name}
               </span>
             </label>
@@ -205,7 +189,7 @@ export default function CustomJerseyDesigner({ onOpenCart }) {
                   onClick={() => setSelectedColorHex(color.hex)}
                   className={`flex items-center gap-2 p-2 rounded-xl border text-xs font-bold transition-all ${
                     selectedColorHex === color.hex
-                      ? 'border-sports-orange bg-sports-orange/20 text-white shadow'
+                      ? 'border-sports-accent bg-sports-accent/20 text-white shadow'
                       : 'border-gray-800 dark:border-gray-800 light:border-slate-200 bg-gray-900/60 dark:bg-gray-900/60 light:bg-slate-50 text-gray-400 dark:text-gray-400 light:text-slate-600 hover:border-gray-700'
                   }`}
                 >
@@ -264,7 +248,7 @@ export default function CustomJerseyDesigner({ onOpenCart }) {
                   onClick={() => setSelectedSize(sz)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                     selectedSize === sz
-                      ? 'bg-sports-orange text-white shadow font-black'
+                      ? 'bg-sports-accent text-white shadow font-black'
                       : 'bg-gray-800 dark:bg-gray-800 light:bg-slate-100 text-gray-300 dark:text-gray-300 light:text-slate-700 hover:bg-gray-700'
                   }`}
                 >
@@ -315,7 +299,7 @@ export default function CustomJerseyDesigner({ onOpenCart }) {
               value={teamOrBulkNote}
               onChange={(e) => setTeamOrBulkNote(e.target.value)}
               placeholder="e.g. 15 kits with squad roster: 1-Ahmed(M), 7-Ali(L), 10-Khan(XL)..."
-              className="w-full px-3 py-2 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-slate-50 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-xs text-gray-200 dark:text-gray-200 light:text-slate-900 focus:outline-none focus:border-sports-orange"
+              className="w-full px-3 py-2 rounded-xl bg-gray-900 dark:bg-gray-900 light:bg-slate-50 border border-gray-700 dark:border-gray-700 light:border-slate-300 text-xs text-gray-200 dark:text-gray-200 light:text-slate-900 focus:outline-none focus:border-sports-accent"
             />
           </div>
 
@@ -325,8 +309,8 @@ export default function CustomJerseyDesigner({ onOpenCart }) {
               onClick={handleAddToCart}
               className={`w-full py-4 rounded-xl font-black text-sm tracking-wide transition-all shadow-xl flex items-center justify-center gap-2 ${
                 isAdded
-                  ? 'bg-lime-500 text-black'
-                  : 'bg-sports-orange hover:bg-sports-orangeHover text-white shadow-orange-600/30'
+                  ? 'bg-red-600 text-white'
+                  : 'bg-sports-accent hover:bg-sports-accentHover text-white shadow-red-700/30'
               }`}
             >
               {isAdded ? (

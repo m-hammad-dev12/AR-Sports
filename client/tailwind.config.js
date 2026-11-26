@@ -8,19 +8,18 @@ export default {
   theme: {
     extend: {
       colors: {
+        // AR Sports brand palette — black / white / light grey / deep red.
+        // No orange, no lime. `sports-accent` is the single brand accent.
         sports: {
-          dark: '#080C14',
-          cardDark: '#101623',
-          borderDark: '#1E293B',
+          dark: '#111111',
+          cardDark: '#1A1A1A',
+          borderDark: '#262626',
           cardLight: '#FFFFFF',
-          borderLight: '#E2E8F0',
-          lime: '#84CC16',
-          limeGlow: '#A3E635',
-          orange: '#FF5722',
-          orangeHover: '#F4511E',
-          red: '#EF4444',
+          borderLight: '#E5E5E5',
+          accent: '#D62828',
+          accentHover: '#A81E1E',
+          red: '#D62828',
           green: '#10B981',
-          accent: '#06B6D4',
         }
       },
       fontFamily: {

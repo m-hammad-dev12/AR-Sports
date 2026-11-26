@@ -7,22 +7,16 @@ import {
   ShieldCheck,
   Truck,
   Sparkles,
-  Layers,
-  Box,
-  ZoomIn
 } from 'lucide-react';
-import Product3DViewer from './Product3DViewer';
+import ProductImageViewer from './ProductImageViewer';
 import { BUSINESS_CONFIG } from '../data/businessConfig';
 import { useCart } from '../context/CartContext';
 
 export default function ProductDetail({ product, onBack, onOpenCart, onOpenCustomizer }) {
-  const [selectedImage, setSelectedImage] = useState(0);
   const [selectedSize, setSelectedSize] = useState(product.sizes?.[0] || '');
   const [selectedColor, setSelectedColor] = useState(product.colors?.[0] || '');
   const [quantity, setQuantity] = useState(1);
-  const [viewMode, setViewMode] = useState(product.has3D ? '3d' : 'gallery'); // '3d' or 'gallery'
   const [justAdded, setJustAdded] = useState(false);
-  const [isZoomModalOpen, setIsZoomModalOpen] = useState(false);
 
   const { addToCart } = useCart();
 
@@ -43,126 +37,51 @@ export default function ProductDetail({ product, onBack, onOpenCart, onOpenCusto
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 transition-colors duration-200">
-      
+
       {/* Back button */}
       <button
         onClick={onBack}
-        className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-gray-400 dark:text-gray-400 light:text-slate-600 hover:text-sports-orange transition-colors mb-6 group"
+        className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-gray-400 dark:text-gray-400 light:text-slate-600 hover:text-sports-accent transition-colors mb-6 group"
       >
         <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
         <span>Back to Equipment Catalog</span>
       </button>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        
-        {/* Left Column: Media (Gallery or 3D Viewer) */}
-        <div className="lg:col-span-7 space-y-4">
-          
-          {/* Mode Switcher */}
-          {product.has3D && (
-            <div className="flex items-center gap-2 bg-[#101623] dark:bg-[#101623] light:bg-slate-100 p-1.5 rounded-2xl border border-gray-800 dark:border-gray-800 light:border-slate-200 w-fit shadow-md">
-              <button
-                onClick={() => setViewMode('3d')}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition-all ${
-                  viewMode === '3d'
-                    ? 'bg-sports-orange text-white shadow'
-                    : 'text-gray-400 dark:text-gray-400 light:text-slate-600 hover:text-white'
-                }`}
-              >
-                <Box className="w-3.5 h-3.5" />
-                <span>Interactive 3D Model</span>
-              </button>
-              <button
-                onClick={() => setViewMode('gallery')}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition-all ${
-                  viewMode === 'gallery'
-                    ? 'bg-gray-800 dark:bg-gray-800 light:bg-white text-white dark:text-white light:text-slate-900 shadow'
-                    : 'text-gray-400 dark:text-gray-400 light:text-slate-600 hover:text-white'
-                }`}
-              >
-                <Layers className="w-3.5 h-3.5" />
-                <span>High-Res Photo Gallery</span>
-              </button>
-            </div>
-          )}
 
-          {/* Media Frame */}
-          {viewMode === '3d' && product.has3D ? (
-            <Product3DViewer
-              modelType={product.modelType || 'jersey'}
-              color="#84CC16"
-              playerNumber="10"
-              playerName="AR SPORTS"
-            />
-          ) : (
-            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-gray-950 border border-gray-800 dark:border-gray-800 light:border-slate-200 shadow-2xl group">
-              <img
-                src={product.images[selectedImage] || product.images[0]}
-                alt={product.name}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-103"
-              />
-
-              <button
-                onClick={() => setIsZoomModalOpen(true)}
-                className="absolute bottom-4 right-4 bg-black/70 hover:bg-black/90 text-white p-2.5 rounded-xl border border-white/20 backdrop-blur-md text-xs font-bold flex items-center gap-1.5 transition-all shadow-xl"
-                title="Zoom Product Photography"
-              >
-                <ZoomIn className="w-4 h-4" />
-                <span>Zoom Photo</span>
-              </button>
-
-              {product.customizable && (
-                <div className="absolute top-4 left-4 bg-lime-500 text-black text-[11px] font-black uppercase px-3 py-1 rounded-full shadow-lg">
-                  Sublimation Customizable
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Thumbnail Strip */}
-          {product.images && product.images.length > 1 && (
-            <div className="flex items-center gap-3 overflow-x-auto pt-2 no-scrollbar">
-              {product.images.map((img, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => {
-                    setSelectedImage(idx);
-                    setViewMode('gallery');
-                  }}
-                  className={`relative w-20 h-20 rounded-2xl overflow-hidden border-2 transition-all flex-shrink-0 ${
-                    selectedImage === idx && viewMode === 'gallery'
-                      ? 'border-sports-orange shadow-lg scale-102'
-                      : 'border-gray-800 dark:border-gray-800 light:border-slate-200 opacity-60 hover:opacity-100'
-                  }`}
-                >
-                  <img src={img} alt="" className="w-full h-full object-cover" />
-                </button>
-              ))}
-            </div>
-          )}
-
+        {/* Left Column: Product photo gallery */}
+        <div className="lg:col-span-7">
+          <ProductImageViewer
+            images={product.images}
+            name={product.name}
+            customizable={product.customizable}
+          />
+          <p className="text-[11px] text-gray-500 mt-3 leading-relaxed">
+            Photos are representative product images. For the exact colour,
+            size or variant in stock, confirm with the showroom on WhatsApp
+            before ordering.
+          </p>
         </div>
 
         {/* Right Column: Pricing & Options */}
         <div className="lg:col-span-5 space-y-6">
-          
+
           <div>
-            <span className="text-xs font-black uppercase text-lime-400 dark:text-lime-400 light:text-lime-700 tracking-wider">
+            <span className="text-xs font-black uppercase text-red-500 tracking-wider">
               {product.category} &bull; {product.subcategory}
             </span>
             <h1 className="text-2xl sm:text-4xl font-heading font-black text-white dark:text-white light:text-slate-900 mt-1">
               {product.name}
             </h1>
             <div className="flex items-center gap-3 mt-2 text-xs text-gray-400 dark:text-gray-400 light:text-slate-500 font-medium">
-              <span className="text-amber-400 font-black">★ {product.rating}</span>
-              <span>({product.reviewsCount} verified player reviews)</span>
+              <span className="text-red-500 font-bold">In Stock</span>
               <span>&bull;</span>
-              <span className="text-lime-400 dark:text-lime-400 light:text-lime-700 font-bold">In Stock & Verified</span>
+              <span>Product code: {product.id}</span>
             </div>
           </div>
 
           {/* Pricing Card */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#101623] dark:bg-[#101623] light:bg-slate-50 border border-gray-800 dark:border-gray-800 light:border-slate-200 flex items-center justify-between shadow-lg">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#1A1A1A] dark:bg-[#1A1A1A] light:bg-slate-50 border border-gray-800 dark:border-gray-800 light:border-slate-200 flex items-center justify-between shadow-lg">
             <div>
               <div className="text-3xl font-heading font-black text-white dark:text-white light:text-slate-900">
                 PKR {product.price.toLocaleString()}
@@ -173,7 +92,7 @@ export default function ProductDetail({ product, onBack, onOpenCart, onOpenCusto
                 </span>
               )}
             </div>
-            <span className="px-3.5 py-1.5 bg-sports-orange/15 text-sports-orange border border-sports-orange/30 text-xs font-black rounded-full">
+            <span className="px-3.5 py-1.5 bg-sports-accent/15 text-sports-accent border border-sports-accent/30 text-xs font-black rounded-full">
               Cash on Delivery Eligible
             </span>
           </div>
@@ -185,7 +104,7 @@ export default function ProductDetail({ product, onBack, onOpenCart, onOpenCusto
 
           {/* Key Specifications Bullet List */}
           {product.features && (
-            <div className="space-y-2 bg-[#101623] dark:bg-[#101623] light:bg-slate-50 p-4 rounded-2xl border border-gray-800 dark:border-gray-800 light:border-slate-200 text-xs text-gray-300 dark:text-gray-300 light:text-slate-700">
+            <div className="space-y-2 bg-[#1A1A1A] dark:bg-[#1A1A1A] light:bg-slate-50 p-4 rounded-2xl border border-gray-800 dark:border-gray-800 light:border-slate-200 text-xs text-gray-300 dark:text-gray-300 light:text-slate-700">
               <span className="font-black text-white dark:text-white light:text-slate-900 block uppercase tracking-wide">
                 Championship Specifications:
               </span>
@@ -210,7 +129,7 @@ export default function ProductDetail({ product, onBack, onOpenCart, onOpenCusto
                     onClick={() => setSelectedSize(s)}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                       selectedSize === s
-                        ? 'bg-sports-orange text-white shadow-lg shadow-orange-600/30 font-black'
+                        ? 'bg-sports-accent text-white shadow-lg shadow-red-700/30 font-black'
                         : 'bg-gray-800 dark:bg-gray-800 light:bg-slate-200 text-gray-300 dark:text-gray-300 light:text-slate-800 hover:bg-gray-700'
                     }`}
                   >
@@ -234,7 +153,7 @@ export default function ProductDetail({ product, onBack, onOpenCart, onOpenCusto
                     onClick={() => setSelectedColor(c)}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                       selectedColor === c
-                        ? 'bg-lime-500 text-black shadow-lg shadow-lime-500/30 font-black'
+                        ? 'bg-red-600 text-white shadow-lg shadow-red-700/30 font-black'
                         : 'bg-gray-800 dark:bg-gray-800 light:bg-slate-200 text-gray-300 dark:text-gray-300 light:text-slate-800 hover:bg-gray-700'
                     }`}
                   >
@@ -247,19 +166,20 @@ export default function ProductDetail({ product, onBack, onOpenCart, onOpenCusto
 
           {/* Customizer Prompt if product is customizable */}
           {product.customizable && (
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-lime-950/40 via-black to-[#101623] border border-lime-500/40 space-y-2 shadow-lg">
-              <div className="flex items-center gap-2 text-lime-400 font-black text-xs uppercase tracking-wide">
+            <div className="p-4 rounded-2xl bg-gradient-to-r from-red-950/40 via-black to-[#1A1A1A] border border-red-600/40 space-y-2 shadow-lg">
+              <div className="flex items-center gap-2 text-red-500 font-black text-xs uppercase tracking-wide">
                 <Sparkles className="w-4 h-4" />
                 <span>Customize player name, squad number & collar?</span>
               </div>
               <p className="text-xs text-gray-300">
-                Open the interactive 3D studio to design this kit with live 3D preview.
+                Open the custom jersey designer to set up this kit with a live
+                preview before ordering.
               </p>
               <button
                 onClick={onOpenCustomizer}
-                className="mt-2 px-4 py-2 bg-lime-500 hover:bg-lime-400 text-black text-xs font-black rounded-xl shadow-md transition-all inline-flex items-center gap-1.5"
+                className="mt-2 px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-xs font-black rounded-xl shadow-md transition-all inline-flex items-center gap-1.5"
               >
-                Launch 3D Customizer &rarr;
+                Launch Custom Jersey Designer &rarr;
               </button>
             </div>
           )}
@@ -292,8 +212,8 @@ export default function ProductDetail({ product, onBack, onOpenCart, onOpenCusto
               onClick={handleAddToCart}
               className={`w-full py-4 rounded-2xl font-black text-sm tracking-wide transition-all shadow-xl flex items-center justify-center gap-2 ${
                 justAdded
-                  ? 'bg-lime-500 text-black'
-                  : 'bg-sports-orange hover:bg-sports-orangeHover text-white shadow-orange-600/30'
+                  ? 'bg-red-600 text-white'
+                  : 'bg-sports-accent hover:bg-sports-accentHover text-white shadow-red-700/30'
               }`}
             >
               {justAdded ? (
@@ -320,12 +240,12 @@ export default function ProductDetail({ product, onBack, onOpenCart, onOpenCusto
 
           {/* Guarantees */}
           <div className="grid grid-cols-2 gap-3 pt-4 text-[11px] text-gray-400 dark:text-gray-400 light:text-slate-500 font-medium">
-            <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#101623] dark:bg-[#101623] light:bg-slate-50 border border-gray-800 dark:border-gray-800 light:border-slate-200">
-              <Truck className="w-4 h-4 text-lime-400" />
+            <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#1A1A1A] dark:bg-[#1A1A1A] light:bg-slate-50 border border-gray-800 dark:border-gray-800 light:border-slate-200">
+              <Truck className="w-4 h-4 text-red-500" />
               <span>Nationwide Safe Courier</span>
             </div>
-            <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#101623] dark:bg-[#101623] light:bg-slate-50 border border-gray-800 dark:border-gray-800 light:border-slate-200">
-              <ShieldCheck className="w-4 h-4 text-sports-orange" />
+            <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#1A1A1A] dark:bg-[#1A1A1A] light:bg-slate-50 border border-gray-800 dark:border-gray-800 light:border-slate-200">
+              <ShieldCheck className="w-4 h-4 text-sports-accent" />
               <span>Authentic Handcrafted Gear</span>
             </div>
           </div>
@@ -333,22 +253,6 @@ export default function ProductDetail({ product, onBack, onOpenCart, onOpenCusto
         </div>
 
       </div>
-
-      {/* High-Resolution Zoom Modal */}
-      {isZoomModalOpen && (
-        <div
-          onClick={() => setIsZoomModalOpen(false)}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out"
-        >
-          <div className="max-w-4xl max-h-[90vh] overflow-hidden rounded-3xl border border-white/20">
-            <img
-              src={product.images[selectedImage] || product.images[0]}
-              alt={product.name}
-              className="w-full h-full object-contain"
-            />
-          </div>
-        </div>
-      )}
 
     </div>
   );
